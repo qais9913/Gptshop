@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamsa Hosting</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <span class="orb orb-5"></span>
+  </div>
+
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div class="loading-text">جاري التحميل</div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar hidden">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-text">
+            <h2>Lamsa</h2>
+            <p>Hosting Panel</p>
+          </div>
+          <img
+            class="brand-logo-img"
+            src="https://i.postimg.cc/q7p8S3zM/20260303-015316-1.png"
+            alt="Lamsa"
+          />
+        </div>
+        <button id="close-sidebar" class="icon-btn mobile-only" type="button">✕</button>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-link active" data-view="dashboard" type="button">الرئيسية</button>
+
+        <div class="nav-group open">
+          <button class="nav-group-toggle" data-group="services" type="button">
+            <span>الخدمات</span>
+            <span class="nav-arrow">⌄</span>
+          </button>
+          <div class="nav-submenu open" id="submenu-services">
+            <button class="nav-sublink" data-view="plans" type="button">شراء الاستضافة</button>
+            <button class="nav-sublink" data-view="servers" type="button">إدارة السيرفرات</button>
+            <button class="nav-sublink" data-view="purchases" type="button">تم الشراء</button>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-toggle" data-group="market" type="button">
+            <span>الماركت</span>
+            <span class="nav-arrow">⌄</span>
+          </button>
+          <div class="nav-submenu" id="submenu-market">
+            <button class="nav-sublink" data-view="market-projects" type="button">بيع بروجكتات</button>
+            <button class="nav-sublink" data-view="market-codes" type="button">بيع أكواد</button>
+            <button class="nav-sublink" data-view="market-tools" type="button">بيع أدوات</button>
+          </div>
+        </div>
+
+        <button class="nav-link" data-view="account" type="button">الحساب</button>
+
+        <div class="nav-group hidden" id="admin-group">
+          <button class="nav-group-toggle" data-group="admin" type="button">
+            <span>لوحة الأدمن</span>
+            <span class="nav-arrow">⌄</span>
+          </button>
+          <div class="nav-submenu" id="submenu-admin">
+            <button class="nav-sublink" data-view="admin-overview" type="button">نظرة عامة</button>
+            <button class="nav-sublink" data-view="admin-coins" type="button">إضافة كوينز / تعويض</button>
+            <button class="nav-sublink" data-view="admin-admins" type="button">إضافة أدمن</button>
+            <button class="nav-sublink" data-view="admin-projects" type="button">إدارة البروجكتات</button>
+            <button class="nav-sublink" data-view="admin-codes" type="button">إدارة الأكواد</button>
+            <button class="nav-sublink" data-view="admin-tools" type="button">إدارة الأدوات</button>
+            <button class="nav-sublink" data-view="admin-pricing" type="button">تغيير الأسعار</button>
+            <button class="nav-sublink" data-view="admin-servers" type="button">تحكم بالسيرفرات</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="coins-box">
+          <span>الرصيد</span>
+          <strong id="sidebar-coins">0</strong>
+        </div>
+        <button id="logout-btn" class="danger-btn" type="button">تسجيل خروج</button>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main-layout" class="main-layout full-auth">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button id="open-sidebar" class="icon-btn mobile-only hidden" type="button">☰</button>
+          <div>
+            <h1 id="page-title">تسجيل الدخول</h1>
+            <p id="page-subtitle">ادخل إلى لوحة التحكم</p>
+          </div>
+        </div>
+        <div class="topbar-left">
+          <button id="refresh-btn" class="ghost-btn hidden" type="button">تحديث</button>
+        </div>
+      </header>
+
+      <section id="auth-view" class="view auth-view">
+        <div class="auth-grid">
+          <div class="auth-card auth-card-first">
+            <div class="tabs">
+              <button class="tab-btn active" data-auth="login" type="button">تسجيل الدخول</button>
+              <button class="tab-btn" data-auth="register" type="button">إنشاء حساب</button>
+              <button class="tab-btn" data-auth="forgot" type="button">استعادة الحساب</button>
+            </div>
+
+            <div id="auth-message" class="info-box hidden"></div>
+
+            <form id="login-form" class="auth-form">
+              <label>الديسكورد آيدي أو الإيميل</label>
+              <input id="login-value" type="text" placeholder="Discord ID أو Email" />
+              <label>كلمة المرور</label>
+              <input id="login-password" type="password" placeholder="Password" />
+              <button class="primary-btn" type="submit">دخول</button>
+            </form>
+
+            <form id="register-form" class="auth-form hidden">
+              <label>Discord ID</label>
+              <input id="register-discord-id" type="text" placeholder="Discord ID" />
+              <label>الإيميل</label>
+              <input id="register-email" type="email" placeholder="Email" />
+              <label>كلمة المرور</label>
+              <input id="register-password" type="password" placeholder="Password" />
+              <button class="primary-btn" type="submit">إرسال كود التحقق</button>
+            </form>
+
+            <form id="register-verify-form" class="auth-form hidden">
+              <label>Discord ID</label>
+              <input id="register-verify-discord-id" type="text" placeholder="Discord ID" />
+              <label>كود التحقق</label>
+              <input id="register-code" type="text" placeholder="Verification Code" />
+              <button class="primary-btn" type="submit">تأكيد وإنشاء الحساب</button>
+            </form>
+
+            <form id="forgot-form" class="auth-form hidden">
+              <label>Discord ID</label>
+              <input id="forgot-discord-id" type="text" placeholder="Discord ID" />
+              <label>الإيميل - اختياري</label>
+              <input id="forgot-email" type="email" placeholder="Email" />
+              <button class="primary-btn" type="submit">إرسال كود الاستعادة</button>
+            </form>
+
+            <form id="forgot-verify-form" class="auth-form hidden">
+              <label>Discord ID</label>
+              <input id="forgot-verify-discord-id" type="text" placeholder="Discord ID" />
+              <label>كود التحقق</label>
+              <input id="forgot-code" type="text" placeholder="Verification Code" />
+              <label>الإيميل الجديد - اختياري</label>
+              <input id="forgot-new-email" type="email" placeholder="New Email" />
+              <label>كلمة المرور الجديدة - اختياري</label>
+              <input id="forgot-new-password" type="password" placeholder="New Password" />
+              <button class="primary-btn" type="submit">تحديث الحساب</button>
+            </form>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-badge">لوحة الاستضافة</div>
+            <h2>نظام استضافة متكامل</h2>
+            <p>
+              تسجيل حساب، توثيق عبر ديسكورد، شراء خوادم، إدارة السيرفرات، الماركت،
+              والتسليم الرقمي من مكان واحد.
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat-card">
+                <span>واجهة</span>
+                <strong>Responsive</strong>
+              </div>
+              <div class="stat-card">
+                <span>ربط</span>
+                <strong>Pterodactyl</strong>
+              </div>
+              <div class="stat-card">
+                <span>توثيق</span>
+                <strong>Discord DM</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="view hidden">
+        <div class="dashboard-grid">
+          <div class="card card-large">
+            <div class="section-title">
+              <h3>ملخص الحساب</h3>
+              <p>بيانات الحساب الحالية</p>
+            </div>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span>Discord ID</span>
+                <strong id="summary-discord-id">-</strong>
+              </div>
+              <div class="summary-item">
+                <span>Email</span>
+                <strong id="summary-email">-</strong>
+              </div>
+              <div class="summary-item">
+                <span>Coins</span>
+                <strong id="summary-coins">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Total Servers</span>
+                <strong id="summary-total-servers">0</strong>
+              </div>
+            </div>
+            <div class="dashboard-actions">
+              <button id="go-plans-btn" class="primary-btn" type="button">شراء استضافة</button>
+              <button id="go-servers-btn" class="ghost-btn" type="button">إدارة السيرفرات</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <h3>إحصائيات</h3>
+              <p>عدد السيرفرات المملوكة والمشتركة</p>
+            </div>
+            <div class="stats-list">
+              <div class="stats-row">
+                <span>Owned Servers</span>
+                <strong id="stat-owned">0</strong>
+              </div>
+              <div class="stats-row">
+                <span>Shared Servers</span>
+                <strong id="stat-shared">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <h3>سيرفراتك</h3>
+            <p>آخر الخوادم المرتبطة بحسابك</p>
+          </div>
+          <div id="dashboard-server-list" class="server-list"></div>
+        </div>
+      </section>
+
+      <section id="plans-view" class="view hidden">
+        <div class="card">
+          <div class="section-title">
+            <h3>شراء الاستضافة</h3>
+            <p>واجهة شراء أوضح وأفضل</p>
+          </div>
+          <div id="plans-list" class="plans-grid"></div>
+        </div>
+      </section>
+
+      <section id="servers-view" class="view hidden">
+        <div class="card">
+          <div class="section-title">
+            <h3>إدارة السيرفرات</h3>
+            <p>تحكم كامل بالخوادم الخاصة بك</p>
+          </div>
+          <div id="servers-list" class="server-list"></div>
+        </div>
+      </section>
+
+      <section id="purchases-view" class="view hidden">
+        <div class="card">
+          <div class="section-title">
+            <h3>تم الشراء</h3>
+            <p>مشترياتك السابقة ويمكنك استعراضها مجددًا</p>
+          </div>
+          <div id="purchases-list" class="server-list"></div>
+        </div>
+      </section>
+
+      <section id="market-projects-view" class="view hidden">
+        <div class="card">
+          <div class="section-title">
+            <h3>بيع بروجكتات</h3>
+            <p>منتجات البروجكتات الرقمية</p>
+          </div>
+          <div id="market-projects-list" class="plans-grid"></div>
+        </div>
+      </section>
+
+      <section id="market-codes-view" class="view hidden">
+        <div class="card">
+          <div class="section-title">
+            <h3>بيع أكواد</h3>
+            <p>الأكواد المتاحة للشراء</p>
+          </div>
+          <div id="market-codes-list" class="plans-grid"></div>
+        </div>
+      </section>
+
+      <section id="market-tools-view" class="view hidden">
+        <div class="card">
+          <div class="section-title">
+            <h3>بيع أدوات</h3>
+            <p>الأدوات المتاحة للشراء</p>
+          </div>
+          <div id="market-tools-list" class="plans-grid"></div>
+        </div>
+      </section>
+
+      <section id="account-view" class="view hidden">
+        <div class="account-grid">
+          <div class="card">
+            <div class="section-title">
+              <h3>معلومات الحساب</h3>
+              <p>الديسكورد آيدي ثابت ولا يمكن تغييره</p>
+            </div>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span>Discord ID</span>
+                <strong id="account-discord-id">-</strong>
+              </div>
+              <div class="summary-item">
+                <span>Email</span>
+                <strong id="account-email">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <h3>تغيير البيانات</h3>
+              <p>يمكنك تحديث الإيميل أو كلمة المرور</p>
+            </div>
+            <form id="account-change-form" class="auth-form compact-form">
+              <label>الإيميل الجديد</label>
+              <input id="account-new-email" type="email" placeholder="New Email" />
+              <label>كلمة المرور الجديدة</label>
+              <input id="account-new-password" type="password" placeholder="New Password" />
+              <button class="primary-btn" type="submit">حفظ التغييرات</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-overview-view" class="view hidden"></section>
+      <section id="admin-coins-view" class="view hidden"></section>
+      <section id="admin-admins-view" class="view hidden"></section>
+      <section id="admin-projects-view" class="view hidden"></section>
+      <section id="admin-codes-view" class="view hidden"></section>
+      <section id="admin-tools-view" class="view hidden"></section>
+      <section id="admin-pricing-view" class="view hidden"></section>
+      <section id="admin-servers-view" class="view hidden"></section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

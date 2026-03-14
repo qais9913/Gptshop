@@ -1,0 +1,81 @@
+// قائمة شاملة بالمواقع والكلمات المحظورة +18 فقط
+module.exports = [
+  // مواقع إباحية رئيسية - فقط المواقع الكاملة
+  'pornhub',
+  'xnxx',
+  'xvideos',
+  'redtube',
+  'youporn',
+  'tube8',
+  'pornhd',
+  'spankbang',
+  'xhamster',
+  'porn.com',
+  'tnaflix',
+  'gotporn',
+  'upornia',
+  'porntrex',
+  'javhd.com',
+  'hentai haven',
+  'hentai video',
+  
+  // مواقع محتوى للبالغين
+  'onlyfans',
+  'fansly',
+  'manyvids',
+  'clips4sale',
+  'chaturbate',
+  'livejasmin',
+  'stripchat',
+  'cam4',
+  'bongacams',
+  'myfreecams',
+  'camsoda',
+  'streamate',
+  
+  // مواقع صور
+  'imagefap',
+  'xbooru',
+  'gelbooru',
+  'rule34',
+  'e621',
+  'sankaku',
+  
+  // كلمات محظورة عامة - إباحية فقط (كلمات محددة وطويلة)
+  'pornography',
+  'porn video',
+  'porn site',
+  'sex video',
+  'sex tape',
+  'nude photo',
+  'nude video',
+  'naked body',
+  'adult content',
+  'adult video',
+  'adult site',
+  'nsfw content',
+  'erotic content',
+  'sexual content',
+  'webcam sex',
+  'live sex',
+  'escort service',
+  'teen porn',
+  'child porn',
+  'anal sex',
+  'oral sex',
+  'gangbang',
+  'masturbation',
+  'lesbian porn',
+  'gay porn',
+  'incest porn',
+  'rape porn',
+  'sex shop',
+  
+  // كلمات عربية محظورة - إباحية فقط
+  
+  // امتدادات ملفات مشبوهة
+  '.adult',
+  '.xxx',
+  '.sex',
+  '.porn'
+];

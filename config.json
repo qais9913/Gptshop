@@ -1,0 +1,31 @@
+{
+  "token":"-Pu_4bvAXMpz2XX6x6q5GUopIZkelDDLTA",
+  "mongoUri": "monger:qais1234@arabot.a3n3auz.mongodb.net/bot?retryWrites=true&w=majority&appName=arabot",
+  "guildId": "1429512187264634892",
+  "ownerDiscordId": "529319682767978497",
+  "bankId": "1131641559692103721",
+  "probotId": "282859044593598464",
+  "topupPanelChannelId": "1436687540621938688",
+  "topupRequestsChannelId": "1429912155532169327",
+  "embedColor": "#7EA1A7",
+  "defaultLocation": 1,
+  "defaultNest": 6,
+  "defaultEgg": 20,
+  "defaultDockerImage": "ghcr.io/pterodactyl/yolks:nodejs_20",
+  "pterodactyl": {
+    "url": "https://lamsa.vehosts.com",
+    "apiKey": "sbNckXfAhsPdbMWxigko"
+  },
+  "website": {
+    "port": 35336,
+    "coinCreditMultiplier": 1,
+    "creditTaxMultiplier": 1.06,
+    "weekMultiplier": 1,
+    "monthMultiplier": 4,
+    "upgradePricing": {
+      "cpuPerUnit": 5,
+      "memoryPerUnit": 1,
+      "diskPerUnit": 1
+    }
+  }
+}
